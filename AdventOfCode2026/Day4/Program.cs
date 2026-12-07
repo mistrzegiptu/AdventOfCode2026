@@ -70,31 +70,14 @@ internal class Program
         return true;
     }
 
-    private static IEnumerable<string> GeneratePattern(string current, int maxLen, char[] instructions)
-    {
-        if(current.Length > maxLen)
-            yield break;
-
-        foreach (var instruction in instructions)
-        {
-            var next = current + instruction;
-
-            yield return current;
-
-            foreach (var pattern in GeneratePattern(next, maxLen, instructions))
-            {
-                yield return pattern;
-            }
-        }
-    }
-
     private static IEnumerable<string> GeneratePattern(int maxLen, char[] instructions)
     {
         var queue = new Queue<string>([string.Empty]);
 
         for (int i = 0; i < maxLen; i++)
         {
-            for (int j = 0; j < (int)Math.Pow(instructions.Length, i + 1); j++)
+            var size = queue.Count;
+            for (int j = 0; j < size; j++)
             {
                 var current = queue.Dequeue();
                 foreach (var instruction in instructions)
