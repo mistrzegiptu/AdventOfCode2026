@@ -1,6 +1,4 @@
-﻿using System.Diagnostics;
-
-class Program
+﻿class Program
 {
     private static (int x, int y) _firstCoords = (47, 30);
     private static (int x, int y) _secondCoords = (29, 59);
